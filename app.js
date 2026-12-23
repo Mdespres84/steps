@@ -10,7 +10,7 @@ const area=(k,l)=>`<label class="f">${esc(l)}<textarea data-f="${k}">${esc(S.f[k
 const check=i=>`<label class="ck"><input type="checkbox" data-c="${i[0]}" ${S.ck[i[0]]?"checked":""}><span>${i[1]}</span></label>`;
 const bar=(a,b)=>`<div class="bar" role="img" aria-label="${a} of ${b} done"><i style="width:${b?a/b*100:0}%"></i></div>`;
 function home(){const all=STEPS.reduce((n,s)=>n+items(s).length,0),d=STEPS.reduce((n,s)=>n+count(s),0),nx=STEPS.findIndex(s=>count(s)<items(s).length);
-return `<h1>My Next Steps</h1><p>One small job a day. Some days, none is fine.</p><p class="n">${d} of ${all} done</p>${bar(d,all)}
+return `<h1>My Next Steps</h1><p>This guide helps you organize the papers and take care of what comes after your husband's passing.</p><p>One small job a day. Some days, none is fine.</p><p class="n">${d} of ${all} done</p>${bar(d,all)}
 ${nx>=0?`<a class="btn" href="#step${nx+1}">${d?"Continue with":"Start with"} Step ${nx+1}</a>`:`<p class="total">You've done every step.</p>`}
 <ul class="steps">${STEPS.map((s,i)=>{const c=count(s),t=items(s).length;return `<li><a href="#step${i+1}"><b>${i+1}</b><span>${s.t}<small>${c===t?"Done":c+" of "+t+" done"} · ${s.who}</small></span></a></li>`}).join("")}</ul>
 <div class="box"><p><b>Three rules that keep you safe</b></p><ol><li><b>Don't sign anything</b> until your helper or lawyer has read it.</li><li><b>Don't move, spend or give away</b> the insurance money until the lawyer says it's okay.</li><li><b>Don't let anyone rush you.</b> You can always say, "I need to talk to my family first."</li></ol></div>
@@ -27,11 +27,11 @@ function money(){const m=(k,l)=>field(k,l,"text",'inputmode="decimal" placeholde
 <h3>Bills</h3>${BILLS.map((b,i)=>`<fieldset><legend>${b}</legend><div class="two">${m("b"+i+"a","Amount")}${field("b"+i+"d","Due date")}</div>${field("b"+i+"h","How it's paid")}</fieldset>`).join("")}`}
 function people(){return `<h2>My people</h2><p>Add a number, then tap Call.</p>${PEOPLE.map((p,i)=>`<fieldset><legend>${p}</legend>${field("p"+i+"n","Name")}${field("p"+i+"t","Phone","tel")}<a class="btn alt" id="call${i}" hidden>Call</a></fieldset>`).join("")}`}
 function notes(){return `<h2>Call notes</h2><p>Write down who you talked to, what they said, and what's next. <b>Don't type</b> account or Social Security numbers.</p><button class="btn" data-a="add">Add a note</button>${S.notes.map(n=>`<fieldset><legend>Call</legend><label class="f">Date<input type="date" data-n="${n.id}" data-k="d" value="${esc(n.d)}"></label><label class="f">Who I talked to<input type="text" data-n="${n.id}" data-k="w" value="${esc(n.w)}" autocomplete="off"></label><label class="f">What they said, and what's next<textarea data-n="${n.id}" data-k="t">${esc(n.t)}</textarea></label><button class="btn alt" data-a="del" data-id="${n.id}">Delete this note</button></fieldset>`).join("")||"<p>No notes yet.</p>"}`}
-function live(){const r=location.hash.slice(1),m=r.match(/^step([1-5])$/);
+function live(){const r=location.hash.slice(1),m=r.match(/^step([1-6])$/);
 if(m){const s=STEPS[m[1]-1];document.getElementById("cnt").textContent=`${count(s)} of ${items(s).length} done`}
 const t=document.getElementById("tot");if(t){const i=num("inBen")+num("inRent")+num("inOth");t.innerHTML=`Coming in: ${usd(i)}<br>Left over: ${usd(i-num("outLive"))}`}
 PEOPLE.forEach((p,i)=>{const a=document.getElementById("call"+i);if(a){const d=String(S.f["p"+i+"t"]||"").replace(/[^\d+]/g,"");a.hidden=d.length<3;a.href="tel:"+d;a.textContent="Call "+(S.f["p"+i+"n"]||p)}})}
-function draw(top=true){const r=location.hash.slice(1)||"home",m=r.match(/^step([1-5])$/),v={money,people,notes}[r];
+function draw(top=true){const r=location.hash.slice(1)||"home",m=r.match(/^step([1-6])$/),v={money,people,notes}[r];
 $.innerHTML=m?step(+m[1]):v?v():home();live();
 document.querySelectorAll("nav a").forEach(a=>{const h=a.hash.slice(1);(h===r||(h==="home"&&!v))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
 if(top){scrollTo(0,0);$.focus({preventScroll:true})}}
