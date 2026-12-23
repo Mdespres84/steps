@@ -31,5 +31,3 @@ done:"you have an appointment booked and your medicine is covered through the mo
 {h:"Before investing",p:"Funds that pay dividends can give you income, but the payments and the value <b>can go down</b>. Before buying, meet once with a <b>fee-only fiduciary advisor</b>. That means they must put you first and don't earn commissions.",c:[["5f","How much income do I need each month?"],["5g","How much should stay in cash?"],["5h","How would this affect my benefits and taxes?"],["5i","What are the safer choices, and how do they compare?"],["5j","How are you paid?"]]},
 {box:"<b>Watch for scams.</b> Hang up on anyone who wants gift cards, wire transfers, passwords or your Social Security number, or who says to keep a secret. Then call your helper."}],
 done:"the money is in the right place, and the emergency and roof money are set aside."}];
-const BILLS=["Mortgage","Home insurance","Property tax","Electric and water","Phone and internet","Pool and lawn","Other"];
-const PEOPLE=["My helper","Backup helper","Doctor","Therapist","Pharmacy","Lawyer","Property manager"];
