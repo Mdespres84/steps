@@ -27,11 +27,11 @@ function money(){const m=(k,l)=>field(k,l,"text",'inputmode="decimal" placeholde
 <h3>Bills</h3>${BILLS.map((b,i)=>`<fieldset><legend>${b}</legend><div class="two">${m("b"+i+"a","Amount")}${field("b"+i+"d","Due date")}</div>${field("b"+i+"h","How it's paid")}</fieldset>`).join("")}`}
 function people(){return `<h2>My people</h2><p>Add a number, then tap Call.</p>${PEOPLE.map((p,i)=>`<fieldset><legend>${p}</legend>${field("p"+i+"n","Name")}${field("p"+i+"t","Phone","tel")}<a class="btn alt" id="call${i}" hidden>Call</a></fieldset>`).join("")}`}
 function notes(){return `<h2>Call notes</h2><p>Write down who you talked to, what they said, and what's next. <b>Don't type</b> account or Social Security numbers.</p><button class="btn" data-a="add">Add a note</button>${S.notes.map(n=>`<fieldset><legend>Call</legend><label class="f">Date<input type="date" data-n="${n.id}" data-k="d" value="${esc(n.d)}"></label><label class="f">Who I talked to<input type="text" data-n="${n.id}" data-k="w" value="${esc(n.w)}" autocomplete="off"></label><label class="f">What they said, and what's next<textarea data-n="${n.id}" data-k="t">${esc(n.t)}</textarea></label><button class="btn alt" data-a="del" data-id="${n.id}">Delete this note</button></fieldset>`).join("")||"<p>No notes yet.</p>"}`}
-function live(){const r=location.hash.slice(1),m=r.match(/^step([1-6])$/);
+function live(){const r=location.hash.slice(1),m=r.match(/^step([1-5])$/);
 if(m){const s=STEPS[m[1]-1];document.getElementById("cnt").textContent=`${count(s)} of ${items(s).length} done`}
 const t=document.getElementById("tot");if(t){const i=num("inBen")+num("inRent")+num("inOth");t.innerHTML=`Coming in: ${usd(i)}<br>Left over: ${usd(i-num("outLive"))}`}
 PEOPLE.forEach((p,i)=>{const a=document.getElementById("call"+i);if(a){const d=String(S.f["p"+i+"t"]||"").replace(/[^\d+]/g,"");a.hidden=d.length<3;a.href="tel:"+d;a.textContent="Call "+(S.f["p"+i+"n"]||p)}})}
-function draw(top=true){const r=location.hash.slice(1)||"home",m=r.match(/^step([1-6])$/),v={money,people,notes}[r];
+function draw(top=true){const r=location.hash.slice(1)||"home",m=r.match(/^step([1-5])$/),v={money,people,notes}[r];
 $.innerHTML=m?step(+m[1]):v?v():home();live();
 document.querySelectorAll("nav a").forEach(a=>{const h=a.hash.slice(1);(h===r||(h==="home"&&!v))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
 if(top){scrollTo(0,0);$.focus({preventScroll:true})}}
