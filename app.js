@@ -19,7 +19,7 @@ ${nx>=0?`<a class="btn" href="#step${nx+1}">${d?"Continue with":"Start with"} St
 <p class="sm">What you check and type is saved only on this phone. Deleting the app may erase it. This is a planning guide, not legal, tax, medical or investment advice. Confirm rules and phone numbers when you call.</p>`}
 function step(n){const s=STEPS[n-1];return `<a class="back" href="#home">‹ All steps</a><p class="n">STEP ${n}</p><h2>${s.t}</h2><p id="cnt" class="sm"></p><p>${s.nowhy?"":"<b>Why:</b> "}${s.why}</p>
 ${s.b.map(b=>(b.h?`<h3>${b.h}</h3>`:"")+(b.p?`<p>${b.p}</p>`:"")+(b.calls||[]).map(c=>`<div class="call">${esc(c[0])}<br><a href="tel:+1${c[1].replace(/\D/g,"")}">Call ${c[1]}</a><br><span class="sm">${c[2]}</span></div>`).join("")+(b.c||[]).map(check).join("")+(b.f||[]).map(f=>area(...f)).join("")+(b.box?`<div class="box"><p>${b.box}</p></div>`:"")+(b.monthly?`<button class="btn alt" data-a="month">Start a new month</button>`:"")).join("")}
-<div class="box"><p><b>Done when:</b> ${s.done}</p></div>${n<8?`<a class="btn" href="#step${n+1}">Next: Step ${n+1}</a>`:""}<a class="btn alt" href="#home">All steps</a>`}
+<div class="box"><p><b>Done when:</b> ${s.done}</p></div>${n<STEPS.length?`<a class="btn" href="#step${n+1}">Next: Step ${n+1}</a>`:""}<a class="btn alt" href="#home">All steps</a>`}
 const num=k=>parseFloat(String(S.f[k]||"").replace(/[^0-9.-]/g,""))||0;
 const usd=n=>(n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:2});
 function money(){const m=(k,l)=>field(k,l,"text",'inputmode="decimal" placeholder="$"');return `<h2>My money</h2><p>You know these numbers best. Having them in one place helps the lawyer, the advisor and your family.</p><div class="box"><p><b>Don't type</b> account numbers, passwords or Social Security numbers here.</p></div>
@@ -27,11 +27,11 @@ function money(){const m=(k,l)=>field(k,l,"text",'inputmode="decimal" placeholde
 <h3>Bills</h3>${BILLS.map((b,i)=>`<fieldset><legend>${b}</legend><div class="two">${m("b"+i+"a","Amount")}${field("b"+i+"d","Due date")}</div>${field("b"+i+"h","How it's paid")}</fieldset>`).join("")}`}
 function people(){return `<h2>My people</h2><p>Add a number, then tap Call.</p>${PEOPLE.map((p,i)=>`<fieldset><legend>${p}</legend>${field("p"+i+"n","Name")}${field("p"+i+"t","Phone","tel")}<a class="btn alt" id="call${i}" hidden>Call</a></fieldset>`).join("")}`}
 function notes(){return `<h2>Call notes</h2><p>Write down who you talked to, what they said, and what's next. <b>Don't type</b> account or Social Security numbers.</p><button class="btn" data-a="add">Add a note</button>${S.notes.map(n=>`<fieldset><legend>Call</legend><label class="f">Date<input type="date" data-n="${n.id}" data-k="d" value="${esc(n.d)}"></label><label class="f">Who I talked to<input type="text" data-n="${n.id}" data-k="w" value="${esc(n.w)}" autocomplete="off"></label><label class="f">What they said, and what's next<textarea data-n="${n.id}" data-k="t">${esc(n.t)}</textarea></label><button class="btn alt" data-a="del" data-id="${n.id}">Delete this note</button></fieldset>`).join("")||"<p>No notes yet.</p>"}`}
-function live(){const r=location.hash.slice(1),m=r.match(/^step([1-8])$/);
+function live(){const r=location.hash.slice(1),m=r.match(/^step([1-6])$/);
 if(m){const s=STEPS[m[1]-1];document.getElementById("cnt").textContent=`${count(s)} of ${items(s).length} done`}
 const t=document.getElementById("tot");if(t){const i=num("inBen")+num("inRent")+num("inOth");t.innerHTML=`Coming in: ${usd(i)}<br>Left over: ${usd(i-num("outLive"))}`}
 PEOPLE.forEach((p,i)=>{const a=document.getElementById("call"+i);if(a){const d=String(S.f["p"+i+"t"]||"").replace(/[^\d+]/g,"");a.hidden=d.length<3;a.href="tel:"+d;a.textContent="Call "+(S.f["p"+i+"n"]||p)}})}
-function draw(top=true){const r=location.hash.slice(1)||"home",m=r.match(/^step([1-8])$/),v={money,people,notes}[r];
+function draw(top=true){const r=location.hash.slice(1)||"home",m=r.match(/^step([1-6])$/),v={money,people,notes}[r];
 $.innerHTML=m?step(+m[1]):v?v():home();live();
 document.querySelectorAll("nav a").forEach(a=>{const h=a.hash.slice(1);(h===r||(h==="home"&&!v))?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
 if(top){scrollTo(0,0);$.focus({preventScroll:true})}}
